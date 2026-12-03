@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAYRO — Perfumes</title>
+<style>
+:root{--bg:#08090b;--panel:#121419;--line:#30343c;--silver:#dce0e7;--muted:#a2a7b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f4;font-family:Arial,sans-serif}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#08090bf2;z-index:3}
+.logo{font:23px Georgia,serif;letter-spacing:.3em;color:var(--silver);text-decoration:none}.logo small{display:block;text-align:center;font:9px Arial;letter-spacing:.55em;margin-top:4px;color:var(--muted)}
+nav{display:flex;gap:26px}nav a{font-size:11px;letter-spacing:.14em;color:#d5d8de;text-decoration:none;text-transform:uppercase}
+.header-tools{display:flex;align-items:center;gap:9px}
+.search-wrap{position:relative}
+.search-input{width:205px;padding:11px 13px;background:#111419;border:1px solid #454b55;color:#f2f3f5;border-radius:3px;font-size:12px;outline:none}
+.search-input:focus{border-color:#cdd2db}
+.search-input::placeholder{color:#8e949e}
+.category-wrap{position:relative}
+.category-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:175px;padding:8px;background:#13161c;border:1px solid #505660;box-shadow:0 12px 30px #0009;z-index:9}
+.category-menu.open{display:block}
+.category-menu button{display:block;width:100%;text-align:left;padding:11px 12px;background:transparent;border:0;color:#d7dbe2;font-size:11px;cursor:pointer}
+.category-menu button:hover{background:#282d36;color:#fff}
+button,select{font:inherit}.cartbtn,.btn{border:1px solid #747b86;background:transparent;color:var(--silver);padding:11px 16px;cursor:pointer;letter-spacing:.1em;font-size:10px;text-transform:uppercase}
+.hero{min-height:510px;padding:90px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:radial-gradient(ellipse at 75% 45%,#292d35,#111318 35%,#08090b 70%)}
+.kicker{font-size:10px;letter-spacing:.32em;color:#b7bdc7;text-transform:uppercase}.hero h1{font:clamp(43px,6vw,76px) Georgia,serif;font-weight:400;line-height:1.04;margin:22px 0}.hero p{color:#b4b8c0;line-height:1.8;max-width:440px;font-size:14px}.solid{display:inline-block;background:var(--silver);color:#101216;text-decoration:none;padding:15px 24px;margin-top:18px;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.visual{height:330px;display:grid;place-items:center}.bottle{height:210px;width:116px;position:relative;border:1px solid #aeb5c0;border-radius:8px 8px 17px 17px;background:linear-gradient(90deg,#4b515d,#171a20 45%,#606773);box-shadow:0 25px 65px #000}.bottle:before{content:"";position:absolute;top:-40px;left:34px;width:46px;height:40px;border:1px solid #aaa;background:linear-gradient(90deg,#777e89,#242831,#9299a4)}.bottle:after{content:"ZAYRO";position:absolute;top:94px;left:0;right:0;text-align:center;font:15px Georgia;letter-spacing:.15em}
+section{padding:76px 7%}.heading{margin-bottom:30px}.heading h2{font:38px Georgia,serif;font-weight:400;margin:12px 0}.heading p{color:var(--muted);font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}.filter{border:1px solid #444a55;background:transparent;color:#bfc4cd;padding:11px 17px;border-radius:30px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:#dce0e7;color:#101216;border-color:#dce0e7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);padding:13px}.photo{height:230px;background:radial-gradient(circle at 50% 45%,#424854,#1c2027 48%,#111318 78%);display:grid;place-items:center;overflow:hidden}.photo .bottle{transform:scale(.72)}.info{padding:17px 4px 5px}.info h3{font:22px Georgia,serif;font-weight:400;margin:0 0 7px}.desc{font-size:12px;color:var(--muted);min-height:30px;margin:0 0 15px}.fieldlabel{display:block;font-size:10px;color:#b9bec7;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 9px}.sizes{display:flex;gap:8px}.sizebtn{flex:1;padding:11px 5px;border:1px solid #454b55;background:#0b0d11;color:#c7cbd3;border-radius:4px;cursor:pointer;font-size:12px;transition:.2s}.sizebtn.active{border-color:#dce0e7;background:#dce0e7;color:#101216}.sizebtn span{display:block;font-size:9px;opacity:.72;margin-top:3px}.buyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}.price{font-size:15px;color:var(--silver)}.add{background:#dce0e7;color:#101216;border:0;padding:12px 14px;font-size:10px;letter-spacing:.1em;cursor:pointer}
+.about{text-align:center;background:#101318;border-block:1px solid var(--line)}.about h2{font:38px Georgia,serif;font-weight:400}.about p{max-width:620px;margin:18px auto;color:#b5bac3;font-size:14px;line-height:1.9}
+footer{padding:30px 7%;display:flex;justify-content:space-between;color:#858b95;font-size:10px;letter-spacing:.12em}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}.box{background:#13161c;border:1px solid #646b77;padding:26px;max-width:560px;width:100%;max-height:85vh;overflow:auto;box-shadow:0 25px 90px #000b}.box h2{font:30px Georgia,serif;font-weight:400;margin:0 0 8px}.cart-sub{color:#9da4af;font-size:11px;letter-spacing:.1em;margin-bottom:20px}.cartline{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;border-bottom:1px solid #343943;padding:15px 0;font-size:13px}.cartline small{display:block;color:#9da4af;margin-top:5px}.remove-item{background:transparent;border:1px solid #505660;color:#c4c9d1;padding:7px 9px;cursor:pointer;font-size:10px}.total{display:flex;justify-content:space-between;margin:22px 0;font-size:17px;padding-top:12px;border-top:1px solid #454b55}.box p{color:#aeb4be;font-size:12px;line-height:1.7}.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:900px){header{padding:0 4%}.search-input{width:155px}.logo{font-size:19px}}
+@media(max-width:720px){header{height:auto;min-height:72px;flex-wrap:wrap;gap:9px;padding:10px 4%}.logo{font-size:18px}nav{display:none}.header-tools{gap:6px}.search-input{width:min(35vw,160px);padding:10px 8px}.cartbtn{padding:10px 9px;font-size:9px}.hero{grid-template-columns:1fr;padding:65px 7%}.visual{height:230px}.grid{grid-template-columns:1fr 1fr}.photo{height:180px}section{padding:58px 6%}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.photo{height:230px}footer{display:block}footer span{display:block;margin:8px 0}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#">ZAYRO<small>PERFUMES</small></a>
+<nav><a href="#sklep">Sklep</a><a href="#marka">O marce</a><a href="#kontakt">Kontakt</a></nav>
+<div class="header-tools">
+  <div class="search-wrap"><input id="perfumeSearch" class="search-input" type="search" placeholder="Szukaj perfum..." aria-label="Szukaj perfum"></div>
+  <div class="category-wrap">
+    <button type="button" class="cartbtn" id="categoryToggle" type="button" aria-expanded="false">Kategorie ▾</button>
+    <div class="category-menu" id="categoryMenu">
+      <button type="button" data-category="all">Wszystkie perfumy</button>
+      <button type="button" data-category="summer">Na lato</button>
+      <button type="button" data-category="winter">Na zimę</button>
+      <button type="button" data-category="spring">Na wiosnę</button>
+      <button type="button" data-category="autumn">Na jesień</button>
+      <button type="button" data-category="fresh">Świeże</button>
+      <button type="button" data-category="evening">Na wieczór</button>
+    </div>
+  </div>
+  <button type="button" class="cartbtn" onclick="openCart()">Koszyk (<span id="count">0</span>)</button>
+</div>
+</header>
+<main>
+<div class="hero"><div><div class="kicker">Sztuka zapachu · ZAYRO</div><h1>Znajdź zapach,<br>który Cię wyróżni.</h1><p>Odkrywaj wyjątkowe kompozycje w wygodnych pojemnościach. Wybierz zapach, dopasuj wielkość i poznaj swoją kolejną ulubioną kompozycję.</p><a class="solid" href="#sklep">Odkryj kolekcję</a></div><div class="visual"><div class="bottle"></div></div></div>
+<section id="sklep"><div class="heading"><div class="kicker">Kolekcja ZAYRO</div><h2>Wybierz swój zapach</h2><p>Wybierz pojemność — cena dopasuje się automatycznie.</p></div>
+<div class="grid">
+<article class="card" data-name="AMBER NO. 01" data-categories="winter autumn evening"><div class="photo"><div class="bottle"></div></div><div class="info"><h3>AMBER NO. 01</h3><p class="desc">Ciepły, elegancki charakter.</p><label class="fieldlabel">Wybierz pojemność</label><div class="sizes"><button type="button" class="sizebtn" data-size="2">2 ml<span>Próbka</span></button><button class="sizebtn active" data-size="5">5 ml<span>Klasyczna</span></button><button type="button" class="sizebtn" data-size="10">10 ml<span>Więcej zapachu</span></button></div><div class="buyrow"><span class="price"></span><button type="button" class="add">DODAJ DO KOSZYKA</button></div></div></article>
+<article class="card" data-name="NOIR NO. 02" data-categories="winter autumn evening"><div class="photo"><div class="bottle"></div></div><div class="info"><h3>NOIR NO. 02</h3><p class="desc">Głęboka, wyrazista kompozycja.</p><label class="fieldlabel">Wybierz pojemność</label><div class="sizes"><button type="button" class="sizebtn" data-size="2">2 ml<span>Próbka</span></button><button class="sizebtn active" data-size="5">5 ml<span>Klasyczna</span></button><button type="button" class="sizebtn" data-size="10">10 ml<span>Więcej zapachu</span></button></div><div class="buyrow"><span class="price"></span><button type="button" class="add">DODAJ DO KOSZYKA</button></div></div></article>
+<article class="card" data-name="PURE NO. 03" data-categories="summer spring fresh"><div class="photo"><div class="bottle"></div></div><div class="info"><h3>PURE NO. 03</h3><p class="desc">Świeży, lekki charakter.</p><label class="fieldlabel">Wybierz pojemność</label><div class="sizes"><button type="button" class="sizebtn" data-size="2">2 ml<span>Próbka</span></button><button class="sizebtn active" data-size="5">5 ml<span>Klasyczna</span></button><button type="button" class="sizebtn" data-size="10">10 ml<span>Więcej zapachu</span></button></div><div class="buyrow"><span class="price"></span><button type="button" class="add">DODAJ DO KOSZYKA</button></div></div></article>
+</div></section>
+<section class="about" id="marka"><div class="kicker">Poznaj nas</div><h2>Prostota. Charakter. Zapach.</h2><p>W tym miejscu opowiesz historię ZAYRO, przedstawisz swoją ofertę i wyjaśnisz, co wyróżnia Twoją markę. Dobry sklep buduje zaufanie nie tylko wyglądem, ale też jasnymi informacjami o produktach.</p></section>
+<section id="kontakt"><div class="kicker">Kontakt</div><h2 style="font:36px Georgia,serif;font-weight:400">Porozmawiajmy o zapachach.</h2><p style="color:#aeb4be;font-size:13px;line-height:1.9">E-mail: twoj-adres@email.com<br>Instagram: @twojprofil</p></section>
+</main><footer><span>© ZAYRO PERFUMES</span><span>MINIMALISM IN EVERY DETAIL</span></footer>
+<div class="modal" id="modal"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:15px"><h2>Twój koszyk</h2><button type="button" class="cartbtn" onclick="closeCart()">ZAMKNIJ ✕</button></div><div class="cart-sub">ZAYRO PERFUMES · TWOJE WYBRANE ZAPACHY</div><div id="cartitems"></div><div class="total"><span>Razem</span><strong id="sum">0,00 zł</strong></div><p>To wersja demonstracyjna. Składanie zamówień i płatności online nie są jeszcze podłączone.</p><div class="actions"><button type="button" class="cartbtn" onclick="closeCart()">Wróć do sklepu</button><button class="add" onclick="clearCart()">WYCZYŚĆ KOSZYK</button></div></div></div>
+<script>
+const prices={2:16,5:29,10:49};
+let cart=[];
+function money(n){return n.toFixed(2).replace('.',',')+' zł';}
+
+// Delegacja zdarzeń — wybór pojemności działa niezależnie dla każdej karty.
+document.addEventListener('click',function(event){
+  const sizeButton=event.target.closest('.sizebtn');
+  if(sizeButton){
+    const card=sizeButton.closest('.card');
+    if(!card)return;
+    card.querySelectorAll('.sizebtn').forEach(button=>{
+      const chosen=button===sizeButton;
+      button.classList.toggle('active',chosen);
+      button.setAttribute('aria-pressed',String(chosen));
+    });
+    const size=sizeButton.dataset.size;
+    card.dataset.selectedSize=size;
+    card.querySelector('.price').textContent=money(prices[size]);
+    return;
+  }
+
+  const addButton=event.target.closest('.add');
+  if(addButton && addButton.closest('.card')){
+    const card=addButton.closest('.card');
+    const size=card.dataset.selectedSize||'5';
+    cart.push({id:Date.now()+Math.random(),name:card.dataset.name,size:size,price:prices[size]});
+    updateCartCount();
+    const oldText=addButton.textContent;
+    addButton.textContent='DODANO DO KOSZYKA ✓';
+    setTimeout(()=>addButton.textContent=oldText,1100);
+    return;
+  }
+
+  const removeButton=event.target.closest('[data-remove]');
+  if(removeButton){
+    cart=cart.filter(item=>String(item.id)!==removeButton.dataset.remove);
+    updateCartCount();
+    renderCart();
+  }
+});
+
+document.querySelectorAll('.card').forEach(card=>{
+  card.dataset.selectedSize='5';
+  const price=card.querySelector('.price');
+  if(price)price.textContent=money(prices[5]);
+  card.querySelectorAll('.sizebtn').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.size==='5'));
+  });
+});
+
+function updateCartCount(){document.getElementById('count').textContent=cart.length;}
+
+let activeCategory='all';
+function applyProductFilters(){
+  const query=(document.getElementById('perfumeSearch').value||'').trim().toLocaleLowerCase('pl');
+  document.querySelectorAll('.card').forEach(card=>{
+    const tags=(card.dataset.categories||'').split(' ');
+    const searchable=(card.dataset.name+' '+card.innerText).toLocaleLowerCase('pl');
+    card.style.display=((activeCategory==='all'||tags.includes(activeCategory))&&(!query||searchable.includes(query)))?'block':'none';
+  });
+}
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===button));
+  activeCategory=button.dataset.filter;applyProductFilters();
+}));
+document.getElementById('perfumeSearch').addEventListener('input',applyProductFilters);
+const categoryToggle=document.getElementById('categoryToggle');
+const categoryMenu=document.getElementById('categoryMenu');
+categoryToggle.addEventListener('click',()=>{
+  const opened=categoryMenu.classList.toggle('open');
+  categoryToggle.setAttribute('aria-expanded',String(opened));
+});
+categoryMenu.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+  activeCategory=button.dataset.category;
+  document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeCategory));
+  applyProductFilters();categoryMenu.classList.remove('open');
+  categoryToggle.setAttribute('aria-expanded','false');
+  document.getElementById('sklep').scrollIntoView({behavior:'smooth'});
+}));
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.category-wrap')){
+    categoryMenu.classList.remove('open');categoryToggle.setAttribute('aria-expanded','false');
+  }
+});
+
+function renderCart(){
+  const area=document.getElementById('cartitems');area.innerHTML='';
+  if(!cart.length){
+    const empty=document.createElement('p');empty.textContent='Twój koszyk jest pusty. Wybierz zapach z kolekcji ZAYRO.';area.appendChild(empty);
+  } else {
+    cart.forEach(item=>{
+      const row=document.createElement('div');row.className='cartline';
+      const details=document.createElement('div');
+      const title=document.createElement('strong');title.textContent=item.name;
+      const size=document.createElement('small');size.textContent='Pojemność: '+item.size+' ml';
+      details.append(title,size);
+      const price=document.createElement('strong');price.textContent=money(item.price);
+      const remove=document.createElement('button');remove.type='button';remove.className='remove-item';remove.textContent='USUŃ';remove.dataset.remove=String(item.id);
+      row.append(details,price,remove);area.appendChild(row);
+    });
+  }
+  document.getElementById('sum').textContent=money(cart.reduce((total,item)=>total+item.price,0));
+}
+function openCart(){renderCart();document.getElementById('modal').style.display='flex';document.body.style.overflow='hidden';}
+function closeCart(){document.getElementById('modal').style.display='none';document.body.style.overflow='';}
+function clearCart(){cart=[];updateCartCount();renderCart();}
+document.getElementById('modal').addEventListener('click',event=>{
+  if(event.target.id==='modal')closeCart();
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCart();});
+</script>
+</body></html>
+ZAYRO_sklep_wersja_5.html
+18 KB
